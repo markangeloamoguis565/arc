@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu &amp; Packages — ARC Kitchen</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <!-- Customer Page Styles -->
+    <link rel="stylesheet" href="../../assets/css/customer.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION BAR
+     ============================================================ -->
+<nav class="navbar" id="main-navbar">
+    <a href="home.html" class="navbar-brand">
+        <!-- Replace with actual ARC Kitchen logo -->
+        <img src="../../assets/images/arc-logo.png" alt="ARC Kitchen Logo" />
+        <span>ARC Kitchen</span>
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggle" id="navbar-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Navigation Links -->
+    <ul class="navbar-nav" id="navbar-nav">
+        <li>
+            <a href="home.html" class="nav-link">Overview</a>
+        </li>
+        <li>
+            <a href="packages.html" class="nav-link active">Menu &amp; Packages</a>
+        </li>
+        <li>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+        </li>
+    </ul>
+</nav>
+
+<!-- ============================================================
+     PACKAGES PAGE HEADER BANNER
+     ============================================================ -->
+<div class="packages-page-header">
+    <h1>Our Menu &amp; Packages</h1>
+    <p>
+        Explore our range of catering packages crafted
+        for every event and every budget.
+    </p>
+</div>
+
+<!-- ============================================================
+     PACKAGES LIST SECTION
+     Cards dynamically loaded from backend via customer.js
+     ============================================================ -->
+<section class="packages-page">
+    <div class="packages-list">
+
+        <!-- Alert container for messages -->
+        <div id="packages-alert-container"></div>
+
+        <!-- ============================================================
+             PACKAGES GRID
+             Populated dynamically by loadAllPackages() in customer.js
+             Each card shows:
+             - Package image (replace placeholders with real food photos)
+             - Package name
+             - Description
+             - Guest capacity (min - max pax)
+             - Price
+             - Book This Package button (redirects to inquiry.html)
+             ============================================================ -->
+        <div class="packages-list-grid" id="packages-list-container">
+            <!-- Loading spinner shown while fetching packages -->
+            <div class="spinner"></div>
+        </div>
+        <!-- Replace package images with actual catering food photos:
+             /assets/images/sample-food-1.jpg
+             /assets/images/sample-food-2.jpg
+             /assets/images/sample-food-3.jpg -->
+
+    </div>
+</section>
+
+<!-- ============================================================
+     INQUIRY CALL-TO-ACTION SECTION
+     ============================================================ -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Can't Find the Right Package?</h2>
+            <p>
+                Contact us and we can create a custom catering
+                package tailored specifically to your event needs.
+            </p>
+            <div class="d-flex justify-center gap-2"
+                style="flex-wrap: wrap;">
+                <a href="book.html" class="btn btn-accent btn-lg">
+                    Send a Booking Reservation
+                </a>
+                <a href="contact.html" class="btn btn-white btn-lg">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+    <div class="footer-brand">
+        <!-- Replace with actual ARC Kitchen logo -->
+        <img src="../../assets/images/arc-logo.png" alt="ARC Kitchen" />
+        <div class="footer-contact">
+            <span>
+                <svg viewBox="0 0 24 24" width="14" height="14"
+                    fill="currentColor">
+                    <path d="M6.62 10.79a15.05 15.05 0
+                        006.59 6.59l2.2-2.2a1 1 0
+                        011.01-.24c1.12.37 2.33.57
+                        3.58.57a1 1 0 011 1V20a1 1 0
+                        01-1 1C10.18 21 3 13.82 3 5a1
+                        1 0 011-1h3.5a1 1 0 011
+                        1c0 1.25.2 2.46.57
+                        3.58a1 1 0 01-.25
+                        1.01l-2.2 2.2z"/>
+                </svg>
+                0975 272 1171
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" width="14" height="14"
+                    fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0
+                        5.25 7 13 7 13s7-7.75
+                        7-13c0-3.87-3.13-7-7-7zm0
+                        9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5
+                        2.5-2.5 2.5 1.12 2.5
+                        2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                #1032 Marlboro Street, Villa Leoncia
+                Subdivision Santo Domingo, Angeles city
+            </span>
+        </div>
+    </div>
+
+    <a href="contact.html" class="footer-btn">More Information</a>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/customer.js"></script>
+
+</body>
+</html>

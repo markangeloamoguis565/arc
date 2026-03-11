@@ -1,0 +1,1164 @@
+/* ============================================================
+   ARC KITCHEN CATERING MANAGEMENT SYSTEM
+   FILE: /assets/css/admin.css
+   PURPOSE: Styles specific to admin panel pages
+   ============================================================ */
+
+/* ============================================================
+   ADMIN LAYOUT — SIDEBAR + MAIN CONTENT
+   ============================================================ */
+.admin-body {
+    background-color: #F4F1ED;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary-color) 100%);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 900;
+    transition: var(--transition);
+    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+}
+
+.sidebar.collapsed {
+    width: 70px;
+}
+
+/* Sidebar Brand */
+.sidebar-brand {
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+}
+
+.sidebar-brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+    /* Replace with ARC Kitchen logo */
+}
+
+.sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.sidebar-brand-text span:first-child {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+}
+
+.sidebar-brand-text span:last-child {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar.collapsed .sidebar-brand-text,
+.sidebar.collapsed .nav-label {
+    display: none;
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+    flex: 1;
+    padding: 1.25rem 0;
+    overflow-y: auto;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+}
+
+.nav-section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0.75rem 1.5rem 0.4rem;
+    transition: var(--transition);
+}
+
+.sidebar.collapsed .nav-section-label {
+    display: none;
+}
+
+.sidebar-nav-item {
+    padding: 0 0.75rem;
+    margin-bottom: 0.2rem;
+}
+
+.sidebar-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: var(--border-radius-sm);
+    color: rgba(255,255,255,0.75);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: var(--transition);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sidebar-nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: var(--white);
+}
+
+.sidebar-nav-link.active {
+    background-color: rgba(255,255,255,0.18);
+    color: var(--white);
+    font-weight: 600;
+}
+
+.sidebar-nav-link.active .nav-icon {
+    color: var(--accent-color);
+}
+
+.nav-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+    padding: 1rem 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: var(--border-radius-sm);
+    color: rgba(255,255,255,0.65);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+}
+
+.sidebar-logout:hover {
+    background-color: rgba(220,53,69,0.2);
+    color: #ff8080;
+}
+
+/* ============================================================
+   ADMIN MAIN CONTENT AREA
+   ============================================================ */
+.admin-main {
+    margin-left: 260px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: var(--transition);
+}
+
+.admin-main.expanded {
+    margin-left: 70px;
+}
+
+/* ============================================================
+   ADMIN TOP HEADER BAR
+   ============================================================ */
+.admin-header {
+    background-color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 800;
+}
+
+.admin-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sidebar-toggle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--border-radius-sm);
+    background-color: var(--light-gray);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    color: var(--text-medium);
+}
+
+.sidebar-toggle-btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.sidebar-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.admin-page-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.admin-header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-date {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.admin-user-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    background-color: var(--secondary-color);
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.admin-user-badge svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--primary-color);
+}
+
+/* ============================================================
+   ADMIN CONTENT WRAPPER
+   ============================================================ */
+.admin-content {
+    padding: 2rem;
+    flex: 1;
+}
+
+/* ============================================================
+   DASHBOARD STATS CARDS
+   ============================================================ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    border-radius: 4px 0 0 4px;
+}
+
+.stat-card.inquiries::before  { background-color: #007bff; }
+.stat-card.bookings::before   { background-color: #28a745; }
+.stat-card.sales::before      { background-color: var(--accent-color); }
+.stat-card.packages::before   { background-color: var(--primary-color); }
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-medium);
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-card.inquiries .stat-icon  { background-color: #e3f2fd; }
+.stat-card.bookings .stat-icon   { background-color: #e8f5e9; }
+.stat-card.sales .stat-icon      { background-color: #FFF8E8; }
+.stat-card.packages .stat-icon   { background-color: #fdf0f0; }
+
+.stat-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.stat-card.inquiries .stat-icon svg  { fill: #007bff; }
+.stat-card.bookings .stat-icon svg   { fill: #28a745; }
+.stat-card.sales .stat-icon svg      { fill: var(--accent-color); }
+.stat-card.packages .stat-icon svg   { fill: var(--primary-color); }
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+}
+
+.stat-label {
+    font-size: 0.83rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* ============================================================
+   ADMIN TABLES
+   ============================================================ */
+.table-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.table-card-header {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table-card-header h3 {
+    font-size: 1.05rem;
+    color: var(--text-dark);
+}
+
+.table-card-header .header-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.admin-table thead {
+    background-color: var(--light-gray);
+}
+
+.admin-table thead th {
+    padding: 0.875rem 1.25rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-medium);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.admin-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.admin-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+    background-color: var(--secondary-color);
+}
+
+.admin-table tbody td {
+    padding: 1rem 1.25rem;
+    color: var(--text-dark);
+    vertical-align: middle;
+}
+
+.admin-table .td-name {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.admin-table .td-muted {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+/* Table action buttons */
+.table-actions {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.btn-table {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--border-radius-sm);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.btn-table svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-table-view   { background-color: #e3f2fd; color: #007bff; }
+.btn-table-edit   { background-color: #fff3cd; color: #856404; }
+.btn-table-approve { background-color: #d4edda; color: #155724; }
+.btn-table-delete { background-color: #f8d7da; color: #721c24; }
+.btn-table-archive { background-color: #e2e3e5; color: #383d41; }
+
+.btn-table-view:hover    { background-color: #007bff; color: var(--white); }
+.btn-table-edit:hover    { background-color: #ffc107; color: var(--white); }
+.btn-table-approve:hover { background-color: #28a745; color: var(--white); }
+.btn-table-delete:hover  { background-color: #dc3545; color: var(--white); }
+.btn-table-archive:hover { background-color: #6c757d; color: var(--white); }
+
+.btn-table svg { fill: currentColor; }
+
+/* Empty table state */
+.table-empty {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-light);
+}
+
+.table-empty svg {
+    width: 48px;
+    height: 48px;
+    fill: var(--border-color);
+    margin-bottom: 1rem;
+}
+
+/* ============================================================
+   SEARCH & FILTER BAR
+   ============================================================ */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.search-input-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+}
+
+.search-input-wrapper svg {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    fill: var(--text-light);
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.65rem 1rem 0.65rem 2.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background-color: var(--white);
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(107,26,26,0.08);
+}
+
+.filter-select {
+    padding: 0.65rem 2rem 0.65rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background-color: var(--white);
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%235C4033' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+}
+
+.filter-select:focus {
+    border-color: var(--primary-color);
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background-color: var(--white);
+    border-radius: var(--border-radius-lg);
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-strong);
+    transform: translateY(20px);
+    transition: var(--transition);
+}
+
+.modal-overlay.open .modal {
+    transform: translateY(0);
+}
+
+.modal-lg {
+    max-width: 760px;
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background-color: var(--white);
+    z-index: 1;
+}
+
+.modal-header h3 {
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--light-gray);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    color: var(--text-medium);
+}
+
+.modal-close:hover {
+    background-color: #f8d7da;
+    color: #dc3545;
+}
+
+.modal-close svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* ============================================================
+   DETAIL VIEW (inside modal)
+   ============================================================ */
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* ============================================================
+   CALENDAR PAGE
+   ============================================================ */
+.calendar-wrapper {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+}
+
+.calendar-nav {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: var(--white);
+}
+
+.calendar-nav h3 {
+    color: var(--white);
+    font-size: 1.15rem;
+}
+
+.calendar-nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255,255,255,0.15);
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.calendar-nav-btn:hover {
+    background-color: rgba(255,255,255,0.28);
+}
+
+.calendar-nav-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--white);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-day-header {
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: var(--light-gray);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calendar-day {
+    min-height: 90px;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.calendar-day:hover {
+    background-color: var(--secondary-color);
+}
+
+.calendar-day.today {
+    background-color: #FFF8E8;
+}
+
+.calendar-day.today .day-number {
+    background-color: var(--accent-color);
+    color: var(--white);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-day.other-month {
+    background-color: #FAFAFA;
+    opacity: 0.5;
+}
+
+.calendar-day.booked {
+    background-color: #fdf0f0;
+}
+
+.calendar-day.blocked {
+    background-color: #f8f8f8;
+    cursor: not-allowed;
+}
+
+.day-number {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-event-tag {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.calendar-event-tag.booked  { background-color: #f8d7da; color: #721c24; }
+.calendar-event-tag.blocked { background-color: #e2e3e5; color: #383d41; }
+
+/* Calendar legend */
+.calendar-legend {
+    padding: 1rem 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--text-medium);
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.legend-dot.available { background-color: var(--white); border: 1px solid var(--border-color); }
+.legend-dot.booked    { background-color: #f8d7da; }
+.legend-dot.blocked   { background-color: #e2e3e5; }
+.legend-dot.today     { background-color: var(--accent-color); }
+
+/* ============================================================
+   SALES / ANALYTICS SECTION
+   ============================================================ */
+.sales-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.sales-summary-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+}
+
+.sales-summary-card .amount {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 0.3rem;
+}
+
+.sales-summary-card .label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* ============================================================
+   ADMIN LOGIN PAGE
+   ============================================================ */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 60%, var(--primary-light) 100%);
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.login-page::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.login-page::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -80px;
+    width: 350px;
+    height: 350px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+}
+
+.login-card {
+    background-color: var(--white);
+    border-radius: var(--border-radius-lg);
+    padding: 2.75rem 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-strong);
+    position: relative;
+    z-index: 1;
+}
+
+.login-logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-logo img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin: 0 auto 0.75rem;
+    /* Replace with ARC Kitchen logo */
+}
+
+.login-logo h2 {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+.login-logo p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.login-divider {
+    text-align: center;
+    position: relative;
+    margin: 1.5rem 0;
+}
+
+.login-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+/* Password toggle */
+.password-wrapper {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.password-toggle:hover {
+    color: var(--primary-color);
+}
+
+.password-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+/* ============================================================
+   PACKAGES ADMIN PAGE (Image Upload Preview)
+   ============================================================ */
+.img-upload-area {
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    background-color: var(--light-gray);
+}
+
+.img-upload-area:hover {
+    border-color: var(--primary-color);
+    background-color: var(--secondary-color);
+}
+
+.img-upload-area svg {
+    width: 36px;
+    height: 36px;
+    fill: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.img-upload-area p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.img-preview {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: var(--border-radius-sm);
+    margin-top: 0.75rem;
+    display: none;
+}
+
+.img-preview.visible {
+    display: block;
+}
+
+/* ============================================================
+   ARCHIVE PAGE
+   ============================================================ */
+.archive-banner {
+    background: linear-gradient(135deg, #2C3E50, #4A5568);
+    border-radius: var(--border-radius);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    color: var(--white);
+}
+
+.archive-banner h3 {
+    color: var(--white);
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+}
+
+.archive-banner p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+    margin-bottom: 0;
+}
+
+/* ============================================================
+   RESPONSIVE — TABLET
+   ============================================================ */
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sales-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar {
+        width: 70px;
+    }
+
+    .sidebar .sidebar-brand-text,
+    .sidebar .nav-label,
+    .sidebar .nav-section-label {
+        display: none;
+    }
+
+    .admin-main {
+        margin-left: 70px;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE
+   ============================================================ */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .sidebar .sidebar-brand-text,
+    .sidebar .nav-label,
+    .sidebar .nav-section-label {
+        display: flex;
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .sales-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-content {
+        padding: 1rem;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .calendar-grid {
+        font-size: 0.78rem;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 0.25rem;
+    }
+}

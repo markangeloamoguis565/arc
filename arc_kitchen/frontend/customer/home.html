@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARC Kitchen — Catering Services</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <!-- Customer Page Styles -->
+    <link rel="stylesheet" href="../../assets/css/customer.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION BAR
+     ============================================================ -->
+<nav class="navbar" id="main-navbar">
+    <a href="home.html" class="navbar-brand">
+        <!-- Replace with actual ARC Kitchen logo -->
+        <img src="../../assets/images/arc-logo.png" alt="ARC Kitchen Logo" />
+        <span>ARC Kitchen</span>
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggle" id="navbar-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Navigation Links -->
+    <ul class="navbar-nav" id="navbar-nav">
+        <li>
+            <a href="home.html" class="nav-link active">Overview</a>
+        </li>
+        <li>
+            <a href="packages.html" class="nav-link">Menu &amp; Packages</a>
+        </li>
+        <li>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+        </li>
+    </ul>
+</nav>
+
+<!-- ============================================================
+     HERO SECTION
+     Matches uploaded UI design — tagline, description, book now
+     ============================================================ -->
+<section class="hero" id="hero">
+
+    <!-- Left: Hero Content -->
+    <div class="hero-content">
+        <span class="hero-tag">🍽️ Catering Services</span>
+
+        <h1 class="hero-title">
+            Tray Your Way to Flavor:<br />
+            <span>Delicious Eats for Any Occasion</span>
+        </h1>
+
+        <p class="hero-description">
+            ARC Kitchen offers catering services for different events.
+            View our menus and packages and contact us for inquiries.
+        </p>
+
+        <div class="hero-actions">
+            <a href="book.html" class="btn btn-accent btn-lg">Book Now</a>
+            <a href="packages.html" class="btn btn-outline btn-lg">View Packages</a>
+        </div>
+    </div>
+
+    <!-- Right: Hero Image -->
+    <div class="hero-image">
+        <div class="hero-img-blob"></div>
+
+        <!-- Replace with actual catering hero food image -->
+        <img
+            src="../../assets/images/sample-banner.jpg"
+            alt="ARC Kitchen Catering Food"
+            class="hero-img-main"
+            onerror="this.style.background='#F5ECD7'"
+        />
+        <!-- Replace src with: /assets/images/sample-banner.jpg -->
+
+        <!-- Like Badge (matches uploaded UI) -->
+        <div class="hero-badge">
+            <svg viewBox="0 0 24 24">
+                <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+            </svg>
+        </div>
+
+        <!-- Decorative dots -->
+        <div class="hero-dot hero-dot-1"></div>
+        <div class="hero-dot hero-dot-2"></div>
+    </div>
+
+</section>
+
+<!-- ============================================================
+     HERO FOOTER BAR
+     Matches bottom strip in uploaded UI design
+     ============================================================ -->
+<div class="hero-footer-bar">
+    <div class="brand-mini">
+        <!-- Replace with actual ARC Kitchen logo -->
+        <img src="../../assets/images/arc-logo.png" alt="ARC Kitchen" />
+        <div class="contact-info">
+            <span>
+                <!-- Phone icon -->
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.18 21 3 13.82 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                </svg>
+                0975 272 1171
+            </span>
+            <span>
+                <!-- Location icon -->
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                #1032 Marlboro Street, Villa Leoncia subdivision Santo Domingo, Angeles city
+            </span>
+        </div>
+    </div>
+
+    <a href="contact.html" class="footer-btn">More Information</a>
+</div>
+
+<!-- ============================================================
+     FEATURED PACKAGES SECTION
+     Cards loaded dynamically from backend
+     ============================================================ -->
+<section class="packages-section" id="packages">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Catering Packages</h2>
+            <div class="section-divider"></div>
+            <p>
+                Choose from our carefully crafted packages designed
+                for every type of event and budget.
+            </p>
+        </div>
+
+        <!-- Package cards injected here by customer.js -->
+        <!-- Replace circular images with actual food photos:
+             /assets/images/sample-food-1.jpg
+             /assets/images/sample-food-2.jpg
+             /assets/images/sample-food-3.jpg -->
+        <div class="packages-grid" id="featured-packages-container">
+            <!-- Loading spinner shown while fetching -->
+            <div class="spinner"></div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="packages.html" class="btn btn-white btn-lg">
+                View All Packages
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US SECTION
+     ============================================================ -->
+<section class="why-section" id="why-us">
+    <div class="container">
+        <div class="section-header">
+            <h2>Why Choose ARC Kitchen?</h2>
+            <div class="section-divider"></div>
+            <p>
+                We bring passion, quality, and professionalism
+                to every event we cater.
+            </p>
+        </div>
+
+        <div class="why-grid">
+
+            <!-- Card 1 -->
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/>
+                    </svg>
+                </div>
+                <h4>Quality Food</h4>
+                <p>
+                    Fresh ingredients and carefully crafted recipes
+                    ensure every dish is memorable.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                </div>
+                <h4>Professional Team</h4>
+                <p>
+                    Experienced staff dedicated to making your
+                    event smooth and stress-free.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="why-card">
+                <div class="why-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
+                    </svg>
+                </div>
+                <h4>Customizable Menus</h4>
+                <p>
+                    Flexible packages that can be tailored to your
+                    specific event needs and preferences.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     GALLERY PREVIEW SECTION
+     Replace images with actual event/food photos
+     ============================================================ -->
+<section class="gallery-section" id="gallery">
+    <div class="container">
+        <div class="section-header">
+            <h2>Our Events Gallery</h2>
+            <div class="section-divider"></div>
+            <p>A glimpse of the events we have proudly catered.</p>
+        </div>
+
+        <div class="gallery-grid">
+
+            <!-- Large featured image — Replace with actual event photo -->
+            <div class="gallery-item">
+                <img
+                    src="../../assets/images/sample-event.jpg"
+                    alt="ARC Kitchen Event"
+                    onerror="this.style.background='#F5ECD7'"
+                />
+                <!-- Replace with: /assets/images/sample-event.jpg -->
+                <div class="gallery-overlay">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Gallery image 2 — Replace with actual food photo -->
+            <div class="gallery-item">
+                <img
+                    src="../../assets/images/sample-food-1.jpg"
+                    alt="ARC Kitchen Food"
+                    onerror="this.style.background='#F5ECD7'"
+                />
+                <!-- Replace with: /assets/images/sample-food-1.jpg -->
+                <div class="gallery-overlay">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Gallery image 3 — Replace with actual food photo -->
+            <div class="gallery-item">
+                <img
+                    src="../../assets/images/sample-food-2.jpg"
+                    alt="ARC Kitchen Food"
+                    onerror="this.style.background='#F5ECD7'"
+                />
+                <!-- Replace with: /assets/images/sample-food-2.jpg -->
+                <div class="gallery-overlay">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Gallery image 4 — Replace with actual food photo -->
+            <div class="gallery-item">
+                <img
+                    src="../../assets/images/sample-food-3.jpg"
+                    alt="ARC Kitchen Food"
+                    onerror="this.style.background='#F5ECD7'"
+                />
+                <!-- Replace with: /assets/images/sample-food-3.jpg -->
+                <div class="gallery-overlay">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Gallery image 5 — Replace with actual event photo -->
+            <div class="gallery-item">
+                <img
+                    src="../../assets/images/sample-event.jpg"
+                    alt="ARC Kitchen Event"
+                    onerror="this.style.background='#F5ECD7'"
+                />
+                <!-- Replace with actual catering event photo -->
+                <div class="gallery-overlay">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     INQUIRY CALL-TO-ACTION SECTION
+     ============================================================ -->
+<section class="cta-section" id="book">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Ready to Book Your Event?</h2>
+            <p>
+                Send us a booking reservation today and our team will get back
+                to you as soon as possible to confirm your booking.
+            </p>
+            <a href="inquiry.html" class="btn btn-accent btn-lg">
+                Send a Booking Reservation
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     Matches uploaded UI design footer strip
+     ============================================================ -->
+<footer class="footer">
+    <div class="footer-brand">
+        <!-- Replace with actual ARC Kitchen logo -->
+        <img src="../../assets/images/arc-logo.png" alt="ARC Kitchen" />
+        <div class="footer-contact">
+            <span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.18 21 3 13.82 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                </svg>
+                0975 272 1171
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                #1032 Marlboro Street, Villa Leoncia subdivision Santo Domingo, Angeles city
+            </span>
+        </div>
+    </div>
+
+    <a href="contact.html" class="footer-btn">More Information</a>
+</footer>
+
+<!-- ============================================================
+     SCRIPTS
+     Load global scripts first, then customer-specific scripts
+     ============================================================ -->
+<script src="../../assets/js/main.js"></script>
+<script src="../../assets/js/customer.js"></script>
+
+</body>
+</html>

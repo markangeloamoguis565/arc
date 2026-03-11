@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Send an Inquiry — ARC Kitchen</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <!-- Customer Page Styles -->
+    <link rel="stylesheet" href="../../assets/css/customer.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION BAR
+     ============================================================ -->
+<nav class="navbar" id="main-navbar">
+    <a href="home.html" class="navbar-brand">
+        <!-- Replace with actual ARC Kitchen logo -->
+        <img src="../../assets/images/arc-logo.png" alt="ARC Kitchen Logo" />
+        <span>ARC Kitchen</span>
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggle" id="navbar-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Navigation Links -->
+    <ul class="navbar-nav" id="navbar-nav">
+        <li>
+            <a href="home.html" class="nav-link">Overview</a>
+        </li>
+        <li>
+            <a href="packages.html" class="nav-link">Menu &amp; Packages</a>
+        </li>
+        <li>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+        </li>
+    </ul>
+</nav>
+
+<!-- ============================================================
+     INQUIRY PAGE WRAPPER
+     ============================================================ -->
+<div class="inquiry-page">
+    <div class="inquiry-wrapper">
+
+        <!-- Page Header -->
+        <div class="inquiry-header">
+            <h1>Send a Catering Reservation</h1>
+            <p>
+                Fill in the form below and our team will review
+                your request and get back to you shortly.
+            </p>
+        </div>
+
+        <!-- Alert Container -->
+        <div id="inquiry-alert-container"></div>
+
+        <!-- ============================================================
+             SUCCESS MESSAGE
+             Shown after successful form submission
+             Hidden by default — toggled by customer.js
+             ============================================================ -->
+        <div class="success-card" id="inquiry-success-message"
+            style="display: none;">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42
+                        1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+            </div>
+            <h2>Inquiry Submitted!</h2>
+            <p>
+                Thank you for reaching out to ARC Kitchen.
+                We have received your inquiry and will contact
+                you within 24–48 hours to confirm your booking.
+            </p>
+            <a href="home.html" class="btn btn-primary">
+                Back to Home
+            </a>
+        </div>
+
+        <!-- ============================================================
+             INQUIRY FORM CARD
+             Hidden after successful submission
+             ============================================================ -->
+        <div class="inquiry-form-card" id="inquiry-form-card">
+            <form id="inquiry-form" novalidate>
+
+                <!-- =================================

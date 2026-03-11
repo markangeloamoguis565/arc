@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login — ARC Kitchen</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <!-- Admin Panel Styles -->
+    <link rel="stylesheet" href="../../assets/css/admin.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     ADMIN LOGIN PAGE
+     Full-page centered login card over dark brown gradient
+     ============================================================ -->
+<div class="login-page">
+
+    <div class="login-card">
+
+        <!-- ====================================================
+             LOGIN LOGO & TITLE
+             ==================================================== -->
+        <div class="login-logo">
+            <!-- Replace with actual ARC Kitchen logo -->
+            <img
+                src="../../assets/images/arc-logo.png"
+                alt="ARC Kitchen Logo"
+                onerror="this.style.display='none'"
+            />
+            <!-- Replace src with: /assets/images/arc-logo.png -->
+            <h2>ARC Kitchen</h2>
+            <p>Admin Panel — Authorized Access Only</p>
+        </div>
+
+        <!-- ====================================================
+             ALERT CONTAINER
+             Displays login error messages
+             ==================================================== -->
+        <div id="login-alert-container"></div>
+
+        <!-- ====================================================
+             LOGIN FORM
+             Submits to backend/auth/login.php via JavaScript
+             ==================================================== -->
+        <div id="login-form-wrapper">
+
+            <!-- Username Field -->
+            <div class="form-group">
+                <label class="form-label" for="username">
+                    Username
+                </label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                />
+                <span class="form-error" id="username-error"></span>
+            </div>
+
+            <!-- Password Field with Show/Hide Toggle -->
+            <div class="form-group">
+                <label class="form-label" for="password">
+                    Password
+                </label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    />
+                    <!-- Toggle password visibility -->
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="password-toggle"
+                        aria-label="Toggle password visibility"
+                    >
+                        <!-- Eye icon — shown when password is hidden -->
+                        <svg id="eye-icon" viewBox="0 0 24 24">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1
+                                12c1.73 4.39 6 7.5 11 7.5s9.27-3.11
+                                11-7.5c-1.73-4.39-6-7.5-11-7.5zm0
+                                12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5
+                                5 2.24 5 5-2.24 5-5 5zm0-8c-1.66
+                                0-3 1.34-3 3s1.34 3 3 3 3-1.34
+                                3-3-1.34-3-3-3z"/>
+                        </svg>
+                        <!-- Eye-off icon — shown when password is visible -->
+                        <svg id="eye-off-icon" viewBox="0 0 24 24"
+                            style="display:none;">
+                            <path d="M12 7c2.76 0 5 2.24 5 5 0
+                                .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26
+                                2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4
+                                0-2.74.25-3.98.7l2.16 2.16C10.74 7.13
+                                11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.8
+                                11.8 0 001 12c1.73 4.39 6 7.5 11 7.5 1.55
+                                0 3.03-.3 4.38-.84l.42.42L19.73 22 21
+                                20.73 3.27 3 2 4.27zM7.53 9.8l1.55
+                                1.55c-.05.21-.08.43-.08.65 0 1.66 1.34
+                                3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76
+                                0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15
+                                3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>
+                        </svg>
+                    </button>
+                </div>
+                <span class="form-error" id="password-error"></span>
+            </div>
+
+            <!-- Login Button -->
+            <button
+                type="button"
+                id="login-btn"
+                class="btn btn-primary w-100"
+                style="margin-top: 0.5rem; padding: 0.85rem;"
+            >
+                Login to Admin Panel
+            </button>
+
+            <!-- Back to website link -->
+            <p class="text-center text-muted"
+                style="margin-top: 1.5rem; font-size: 0.88rem;">
+                <a href="../customer/home.html"
+                    style="color: var(--primary-color);
+                           font-weight: 600;">
+                    ← Back to ARC Kitchen Website
+                </a>
+            </p>
+
+        </div>
+        <!-- End login-form-wrapper -->
+
+    </div>
+    <!-- End login-card -->
+
+</div>
+<!-- End login-page -->
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="../../assets/js/main.js"></script>
+
+<!-- Inline login script — kept here because login page has
+     no sidebar or admin layout, keeping it self-contained -->
+<script>
+/* ============================================================
+   ADMIN LOGIN PAGE SCRIPT
+   Handles form validation and submission to backend
+   ============================================================ */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    /* ============================================================
+       PASSWORD SHOW / HIDE TOGGLE
+       ============================================================ */
+    const passwordInput  = document.getElementById('password');
+    const toggleBtn      = document.getElementById('password-toggle');
+    const eyeIcon        = document.getElementById('eye-icon');
+    const eyeOffIcon     = document.getElementById('eye-off-icon');
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+            const isHidden = passwordInput.type === 'password';
+
+            passwordInput.type   = isHidden ? 'text' : 'password';
+            eyeIcon.style.display    = isHidden ? 'none'  : 'block';
+            eyeOffIcon.style.display = isHidden ? 'block' : 'none';
+        });
+    }
+
+    /* ============================================================
+       ALLOW LOGIN ON ENTER KEY PRESS
+       ============================================================ */
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            document.getElementById('login-btn')?.click();
+        }
+    });
+
+    /* ============================================================
+       LOGIN BUTTON CLICK — VALIDATE AND SUBMIT
+       ============================================================ */
+    const loginBtn = document.getElementById('login-btn');
+
+    if (loginBtn) {
+        loginBtn.addEventListener('click', function () {
+            if (validateLoginForm()) {
+                submitLogin();
+            }
+        });
+    }
+
+    /* ============================================================
+       CLEAR ERRORS ON INPUT FOCUS
+       ============================================================ */
+    ['username', 'password'].forEach(function (fieldId) {
+        const field = document.getElementById(fieldId);
+        if (field) {
+            field.addEventListener('input', function () {
+                const errorEl = document.getElementById(fieldId + '-error');
+                if (errorEl) {
+                    errorEl.textContent = '';
+                    errorEl.classList.remove('visible');
+                }
+                field.style.borderColor = '';
+            });
+        }
+    });
+
+});
+
+/* ============================================================
+   VALIDATE LOGIN FORM
+   Returns true if valid, false if errors
+   ============================================================ */
+function validateLoginForm() {
+    let isValid = true;
+
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+
+    // Validate username
+    if (!username || username.value.trim() === '') {
+        showLoginError('username', 'Please enter your username.');
+        isValid = false;
+    } else {
+        clearLoginError('username');
+    }
+
+    // Validate password
+    if (!password || password.value.trim() === '') {
+        showLoginError('password', 'Please enter your password.');
+        isValid = false;
+    } else {
+        clearLoginError('password');
+    }
+
+    return isValid;
+}
+
+/* ============================================================
+   SUBMIT LOGIN CREDENTIALS TO BACKEND
+   POST to /backend/auth/login.php
+   ============================================================ */
+function submitLogin() {
+    const loginBtn   = document.getElementById('login-btn');
+    const username   = document.getElementById('username').value.trim();
+    const password   = document.getElementById('password').value.trim();
+
+    // Disable button while processing
+    if (loginBtn) {
+        loginBtn.disabled    = true;
+        loginBtn.textContent = 'Logging in...';
+    }
+
+    // Clear any existing alerts
+    const alertContainer = document.getElementById('login-alert-container');
+    if (alertContainer) alertContainer.innerHTML = '';
+
+    fetch('../../backend/auth/login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            username: username,
+            password: password
+        })
+    })
+    .then(function (response) {
+        return response.json();
+    })
+    .then(function (data) {
+        if (data.success) {
+            // Redirect to admin dashboard on success
+            window.location.href = 'dashboard.html';
+        } else {
+            // Show error message from backend
+            showLoginAlert(data.message || 'Invalid username or password.', 'error');
+
+            if (loginBtn) {
+                loginBtn.disabled    = false;
+                loginBtn.textContent = 'Login to Admin Panel';
+            }
+
+            // Clear password field on failed login
+            document.getElementById('password').value = '';
+        }
+    })
+    .catch(function () {
+        showLoginAlert('Connection error. Please try again.', 'error');
+
+        if (loginBtn) {
+            loginBtn.disabled    = false;
+            loginBtn.textContent = 'Login to Admin Panel';
+        }
+    });
+}
+
+/* ============================================================
+   SHOW LOGIN FIELD ERROR
+   ============================================================ */
+function showLoginError(fieldId, message) {
+    const errorEl = document.getElementById(fieldId + '-error');
+    const field   = document.getElementById(fieldId);
+
+    if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.add('visible');
+    }
+    if (field) {
+        field.style.borderColor = '#dc3545';
+    }
+}
+
+/* ============================================================
+   CLEAR LOGIN FIELD ERROR
+   ============================================================ */
+function clearLoginError(fieldId) {
+    const errorEl = document.getElementById(fieldId + '-error');
+    const field   = document.getElementById(fieldId);
+
+    if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.classList.remove('visible');
+    }
+    if (field) {
+        field.style.borderColor = '';
+    }
+}
+
+/* ============================================================
+   SHOW LOGIN ALERT (top of form)
+   ============================================================ */
+function showLoginAlert(message, type) {
+    const container = document.getElementById('login-alert-container');
+    if (!container) return;
+
+    const icons = {
+        error:   '✕',
+        success: '✓',
+        info:    'ℹ'
+    };
+
+    container.innerHTML = `
+        <div class="alert alert-${type}"
+            style="margin-bottom: 1rem;">
+            ${icons[type] || ''} ${message}
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
